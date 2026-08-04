@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Spets — современный уход за питомцами</title>
+<meta name="description" content="Spets — российский бренд товаров для ухода за домашними животными. Экспертиза, безопасность, эстетика." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ---------- Базовые переменные ---------- */
+  :root {
+    /* Основа */
+    --bg: #F7F9F8;
+    --bg-soft: #EEF2F0;
+    --cream: #FFFFFF;
+
+    /* Текст */
+    --ink: #0F1412;
+    --ink-soft: #2B332F;
+    --muted: #6C756F;
+
+    /* Главный акцент (свежий зелёный) */
+    --accent: #2BB673;
+    --accent-soft: #6ED9A3;
+
+    /* Вторичный акцент (глубокий тёмно-зелёный) */
+    --sage: #1F7A5A;
+
+    /* Линии */
+    --line: rgba(15, 20, 18, 0.08);
+
+    /* Остальное */
+    --radius: 22px;
+    --radius-sm: 12px;
+    --ease: cubic-bezier(.2,.7,.2,1);
+    --container: 1280px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  img, svg { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+
+  .container {
+    max-width: var(--container);
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  h1, h2, h3 { font-family: 'Unbounded', 'Manrope', sans-serif; line-height: 1.05; letter-spacing: -0.01em; }
+  h1 { font-weight: 700; }
+  h2 { font-weight: 700; }
+
+  /* ---------- Навигация ---------- */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 0;
+    transition: background .4s var(--ease), backdrop-filter .4s var(--ease), padding .4s var(--ease);
+  }
+  .nav.scrolled {
+    background: rgba(242, 237, 228, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .logo-mark {
+    width: 32px; height: 32px;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    font-weight: 700;
+    position: relative;
+    overflow: hidden;
+  }
+  .logo-mark::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, var(--accent) 0%, transparent 60%);
+    opacity: 0.55;
+  }
+  .logo-mark span { position: relative; z-index: 1; }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a {
+    position: relative;
+    padding: 4px 0;
+    transition: color .3s var(--ease);
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 0; height: 1.5px;
+    background: var(--accent);
+    transition: width .35s var(--ease);
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    padding: 10px 20px;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: transform .3s var(--ease), background .3s var(--ease);
+  }
+  .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+  .burger {
+    display: none;
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--cream);
+    place-items: center;
+  }
+  .burger svg { width: 18px; height: 18px; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 160px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 60px;
+    align-items: end;
+  }
+  .hero-title {
+    font-size: clamp(48px, 8vw, 120px);
+    font-weight: 800;
+  }
+  .hero-title .accent {
+    color: var(--accent);
+    display: inline-block;
+    position: relative;
+  }
+  .hero-title .accent::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: 8%;
+    height: 14%;
+    background: var(--sage);
+    opacity: 0.35;
+    border-radius: 4px;
+    z-index: -1;
+  }
+  .hero-sub {
+    margin-top: 32px;
+    font-size: clamp(17px, 1.4vw, 20px);
+    color: var(--ink-soft);
+    max-width: 520px;
+  }
+  .hero-actions {
+    margin-top: 40px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: transform .3s var(--ease), background .3s var(--ease), color .3s var(--ease);
+  }
+  .btn-primary {
+    background: var(--ink);
+    color: var(--cream);
+  }
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+  }
+  .btn-ghost:hover { background: var(--ink); color: var(--cream); }
+  .btn svg { width: 16px; height: 16px; transition: transform .3s var(--ease); }
+  .btn:hover svg { transform: translateX(4px); }
+
+  .hero-visual {
+    position: relative;
+    height: 850px;  /* ← увеличивайте: 650, 700, 750 */
+    width: auto;    /* ширина подстроится под пропорции */
+    aspect-ratio: 2000 / 2499;  /* сохраняем пропорции фото */
+    border-radius: var(--radius);
+    background: linear-gradient(145deg, #E8DFD0 0%, #D4C8B3 100%);
+    overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(31,42,36,0.25);
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;  /* ← показывает фото целиком */
+    object-position: center top;
+    display: block;
+  }
+
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(200,90,42,0.35) 0%, transparent 40%),
+      radial-gradient(circle at 70% 80%, rgba(139,154,126,0.4) 0%, transparent 45%);
+    filter: blur(20px);
+  }
+  .hero-visual svg {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: 24px; left: 24px;
+    background: var(--cream);
+    padding: 14px 18px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px -10px rgba(31,42,36,0.3);
+  }
+  .hero-badge .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--sage);
+    box-shadow: 0 0 0 4px rgba(139,154,126,0.25);
+  }
+
+  .hero-meta {
+    margin-top: 80px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+    padding-top: 40px;
+    border-top: 1px solid var(--line);
+  }
+  .meta-item .num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .meta-item .num .plus { color: var(--accent); }
+  .meta-item .label {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  /* ---------- Секции общие ---------- */
+  section { padding: 120px 0; position: relative; }
+  .section-head {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 70px;
+  }
+  .section-title {
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 700;
+  }
+  .section-title .italic {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .section-desc {
+    font-size: 17px;
+    color: var(--ink-soft);
+    max-width: 520px;
+  }
+
+  /* ---------- Философия ---------- */
+  .philosophy {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: var(--radius);
+    margin: 0 28px;
+    padding: 100px 60px;
+  }
+  .philosophy .container { padding: 0; }
+  .philosophy .section-title { color: var(--cream); }
+  .philosophy .section-title .italic { color: var(--accent-soft); }
+  .philosophy-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-top: 60px;
+  }
+  .philosophy-card {
+    padding: 32px;
+    border: 1px solid rgba(250,246,238,0.15);
+    border-radius: var(--radius-sm);
+    transition: background .4s var(--ease), border-color .4s var(--ease), transform .4s var(--ease);
+  }
+  .philosophy-card:hover {
+    background: rgba(250,246,238,0.04);
+    border-color: rgba(250,246,238,0.3);
+    transform: translateY(-4px);
+  }
+  .philosophy-card .num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    color: var(--accent-soft);
+    margin-bottom: 24px;
+  }
+  .philosophy-card h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+    color: var(--cream);
+  }
+  .philosophy-card p {
+    color: rgba(250,246,238,0.7);
+    font-size: 15px;
+  }
+
+  /* ---------- Продукты ---------- */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .product-card {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    cursor: pointer;
+    transition: transform .5s var(--ease);
+  }
+  .product-card:hover { transform: translateY(-6px); }
+  .product-card .bg {
+    position: absolute;
+    inset: 0;
+    transition: transform .7s var(--ease);
+  }
+  .product-card:hover .bg { transform: scale(1.05); }
+  .product-card:nth-child(1) .bg { background: linear-gradient(160deg, #E8DFD0, #C9B89A); }
+  .product-card:nth-child(2) .bg { background: linear-gradient(160deg, #B8C4A8, #8B9A7E); }
+  .product-card:nth-child(3) .bg { background: linear-gradient(160deg, #E8A87C, #C85A2A); }
+  .product-card:nth-child(4) .bg { background: linear-gradient(160deg, #D4C8B3, #8B7355); }
+
+  .product-card .art {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+  }
+  .product-card .art svg {
+    width: 55%;
+    height: auto;
+    opacity: 0.9;
+    transition: transform .6s var(--ease);
+  }
+  .product-card:hover .art svg { transform: scale(1.08) rotate(-2deg); }
+
+  .product-info {
+    position: absolute;
+    left: 20px; right: 20px; bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    color: var(--ink);
+  }
+  .product-info h3 {
+    font-size: 20px;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 700;
+  }
+  .product-info .count {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .product-info .arrow {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--cream);
+    display: grid;
+    place-items: center;
+    transition: background .3s var(--ease), transform .3s var(--ease);
+  }
+  .product-card:hover .arrow { background: var(--accent); color: var(--cream); transform: rotate(-45deg); }
+  .product-info .arrow svg { width: 16px; height: 16px; }
+
+  /* ---------- Визуальная система ---------- */
+  .system {
+    background: var(--bg-soft);
+  }
+  .system-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .system-block {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 40px;
+    min-height: 340px;
+    position: relative;
+    overflow: hidden;
+  }
+  .system-block.wide { grid-column: span 2; }
+  .system-block h3 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+  .swatch {
+    aspect-ratio: 1;
+    border-radius: var(--radius-sm);
+    position: relative;
+    transition: transform .4s var(--ease);
+    cursor: pointer;
+  }
+  .swatch:hover { transform: translateY(-4px) scale(1.03); }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px 12px;
+    gap: 4px;
+  }
+
+  .swatch .name {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: var(--white);
+    text-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  }
+
+  .swatch .hex {
+    font-size: 11px;
+    font-family: 'Manrope', monospace;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .type-demo {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .type-demo .sample {
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 800;
+    font-size: 56px;
+    line-height: 1;
+  }
+  .type-demo .sample.body {
+    font-family: 'Manrope', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 480px;
+  }
+  .type-demo .meta {
+    display: flex;
+    gap: 24px;
+    font-size: 12px;
+    color: var(--muted);
+    font-family: 'Manrope', monospace;
+    margin-top: 8px;
+  }
+
+  .shapes {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 14px;
+    align-items: center;
+  }
+  .shape {
+    aspect-ratio: 1;
+    background: var(--ink);
+    transition: transform .5s var(--ease);
+  }
+  .shape:hover { transform: rotate(8deg) scale(1.05); }
+  .shape:nth-child(1) { border-radius: 50%; background: var(--accent); }
+  .shape:nth-child(2) { border-radius: 12px; background: var(--sage); }
+  .shape:nth-child(3) { border-radius: 50% 0 50% 0; background: var(--ink); }
+  .shape:nth-child(4) { border-radius: 0 50% 0 50%; background: var(--accent-soft); }
+  .shape:nth-child(5) { border-radius: 50%; background: var(--bg-soft); border: 2px solid var(--ink); }
+  .shape:nth-child(6) { border-radius: 4px; background: var(--ink); }
+
+  /* ---------- Принципы ---------- */
+  .principles-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .principle {
+    display: grid;
+    grid-template-columns: 80px 1fr 2fr auto;
+    gap: 40px;
+    align-items: center;
+    padding: 36px 0;
+    border-top: 1px solid var(--line);
+    transition: padding .4s var(--ease);
+    cursor: default;
+  }
+  .principle:last-child { border-bottom: 1px solid var(--line); }
+  .principle:hover { padding-left: 20px; }
+  .principle:hover .principle-title { color: var(--accent); }
+  .principle .num {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .principle-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(24px, 2.5vw, 34px);
+    font-weight: 700;
+    transition: color .3s var(--ease);
+  }
+  .principle-desc {
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .principle-icon {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    display: grid;
+    place-items: center;
+    transition: background .3s var(--ease), transform .3s var(--ease);
+  }
+  .principle:hover .principle-icon { background: var(--accent); color: var(--cream); transform: rotate(15deg); }
+  .principle-icon svg { width: 20px; height: 20px; }
+
+  /* ---------- CTA ---------- */
+  .cta-section {
+    padding: 120px 0;
+  }
+  .cta-box {
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: var(--radius);
+    padding: 80px 60px;
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .cta-box::before {
+    content: '';
+    position: absolute;
+    top: -50%; right: -20%;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, var(--accent) 0%, transparent 60%);
+    opacity: 0.25;
+    filter: blur(40px);
+  }
+  .cta-box h2 {
+    font-size: clamp(32px, 4vw, 52px);
+    position: relative;
+  }
+  .cta-box h2 .italic {
+    font-style: italic;
+    font-weight: 500;
+    color: var(--accent-soft);
+  }
+  .cta-form {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .cta-form input {
+    background: rgba(250,246,238,0.08);
+    border: 1px solid rgba(250,246,238,0.2);
+    color: var(--cream);
+    padding: 18px 22px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 15px;
+    transition: border-color .3s var(--ease), background .3s var(--ease);
+  }
+  .cta-form input::placeholder { color: rgba(250,246,238,0.5); }
+  .cta-form input:focus {
+    outline: none;
+    border-color: var(--accent-soft);
+    background: rgba(250,246,238,0.12);
+  }
+  .cta-form button {
+    padding: 18px 28px;
+    background: var(--accent);
+    color: var(--cream);
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background .3s var(--ease), transform .3s var(--ease);
+  }
+  .cta-form button:hover { background: var(--accent-soft); transform: translateY(-2px); }
+  .cta-note {
+    font-size: 12px;
+    color: rgba(250,246,238,0.5);
+    margin-top: 4px;
+  }
+
+  /* ---------- Футер ---------- */
+  footer {
+    padding: 60px 0 40px;
+    border-top: 1px solid var(--line);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 60px;
+  }
+  .footer-col h4 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .footer-col a {
+    font-size: 15px;
+    transition: color .3s var(--ease);
+  }
+  .footer-col a:hover { color: var(--accent); }
+  .footer-about p {
+    font-size: 14px;
+    color: var(--ink-soft);
+    max-width: 320px;
+    margin-top: 20px;
+  }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .footer-socials {
+    display: flex;
+    gap: 10px;
+  }
+  .footer-socials a {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    background: var(--bg-soft);
+    display: grid;
+    place-items: center;
+    transition: background .3s var(--ease), color .3s var(--ease);
+  }
+  .footer-socials a:hover { background: var(--ink); color: var(--cream); }
+  .footer-socials svg { width: 16px; height: 16px; }
+
+  /* ---------- Анимации появления ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .9s var(--ease), transform .9s var(--ease);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal.delay-1 { transition-delay: .1s; }
+  .reveal.delay-2 { transition-delay: .2s; }
+  .reveal.delay-3 { transition-delay: .3s; }
+  .reveal.delay-4 { transition-delay: .4s; }
+
+  /* ---------- Адаптив ---------- */
+  @media (max-width: 1024px) {
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual {
+      max-width: 500px;
+      height: 600px;  /* ← добавили эту строку */ 
+    }
+    .hero-meta { grid-template-columns: repeat(2, 1fr); }
+    .section-head { grid-template-columns: 1fr; gap: 20px; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .philosophy-grid { grid-template-columns: 1fr; }
+    .system-grid { grid-template-columns: 1fr; }
+    .system-block.wide { grid-column: span 1; }
+    .principle { grid-template-columns: 50px 1fr; gap: 20px; }
+    .principle-desc, .principle-icon { display: none; }
+    .cta-box { grid-template-columns: 1fr; padding: 50px 36px; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .philosophy { padding: 70px 32px; margin: 0 16px; }
+  }
+  @media (max-width: 640px) {
+    section { padding: 80px 0; }
+    .hero { padding: 120px 0 60px; }
+    .hero-visual {
+      height: 400px;  /* ← добавили эту строку */
+    }  
+    .nav-links, .nav-cta { display: none; }
+    .burger { display: grid; }
+    .products-grid { grid-template-columns: 1fr; }
+    .hero-meta { grid-template-columns: 1fr 1fr; gap: 24px; }
+    .palette { grid-template-columns: repeat(3, 1fr); }
+    .shapes { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr; }
+    .type-demo .sample { font-size: 40px; }
+    .philosophy { padding: 50px 24px; margin: 0 12px; border-radius: 18px; }
+    .system-block { padding: 28px; }
+  }
+
+  /* Мобильное меню */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: var(--bg);
+    z-index: 99;
+    padding: 100px 28px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    transform: translateX(100%);
+    transition: transform .5s var(--ease);
+  }
+  .mobile-menu.open { transform: translateX(0); }
+  .mobile-menu a {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== НАВИГАЦИЯ ========== -->
+<nav class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark"><span>S</span></span>
+      Spets
+    </a>
+    <div class="nav-links">
+      <a href="#philosophy">Философия</a>
+      <a href="#products">Продукты</a>
+      <a href="#system">Визуальная система</a>
+      <a href="#principles">Принципы</a>
+    </div>
+    <a href="#contact" class="nav-cta">Связаться</a>
+    <button class="burger" id="burger" aria-label="Меню">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="3" y1="6" x2="21" y2="6"/>
+        <line x1="3" y1="12" x2="21" y2="12"/>
+        <line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#philosophy">Философия</a>
+  <a href="#products">Продукты</a>
+  <a href="#system">Визуальная система</a>
+  <a href="#principles">Принципы</a>
+  <a href="#contact">Связаться</a>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow reveal">Российский бренд · с 2021 года</div>
+        <h1 class="hero-title reveal delay-1">
+          Особый<br>
+          уход за <span class="accent">теми,</span><br>
+          кого мы любим.
+        </h1>
+        <p class="hero-sub reveal delay-2">
+          Spets — современный бренд средств для домашних животных. Мы создаём продукты на стыке ветеринарной экспертизы, безопасных формул и продуманной эстетики.
+        </p>
+        <div class="hero-actions reveal delay-3">
+          <a href="#products" class="btn btn-primary">
+            Смотреть продукты
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </a>
+          <a href="#philosophy" class="btn btn-ghost">О бренде</a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal delay-2">
+        <img src="images/pet.jpg" 
+            alt="Домашний питомец Spets"
+            class="hero-photo">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          Новая визуальная система 2026
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-meta">
+      <div class="meta-item reveal">
+        <div class="num">48<span class="plus">+</span></div>
+        <div class="label">продуктов в линейке</div>
+      </div>
+      <div class="meta-item reveal delay-1">
+        <div class="num">12</div>
+        <div class="label">ветеринаров в команде</div>
+      </div>
+      <div class="meta-item reveal delay-2">
+        <div class="num">250<span class="plus">К</span></div>
+        <div class="label">довольных хозяев</div>
+      </div>
+      <div class="meta-item reveal delay-3">
+        <div class="num">5<span class="plus">★</span></div>
+        <div class="label">средняя оценка</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ФИЛОСОФИЯ ========== -->
+<section class="philosophy" id="philosophy">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal" style="color: rgba(250,246,238,0.6);">01 — Философия</div>
+        <h2 class="section-title reveal delay-1">
+          Забота, <span class="italic">упакованная</span><br>в смысл.
+        </h2>
+      </div>
+      <p class="section-desc reveal delay-2" style="color: rgba(250,246,238,0.75);">
+        Мы верим, что уход за питомцем — это не рутина, а ежедневный диалог. Поэтому каждый продукт Spets создаётся с уважением к животному, хозяину и пространству, в котором они живут.
+      </p>
+    </div>
+
+    <div class="philosophy-grid">
+      <div class="philosophy-card reveal">
+        <div class="num">/ 01</div>
+        <h3>Экспертиза</h3>
+        <p>Формулы разрабатываются совместно с ветеринарными врачами и дерматологами. Каждый ингредиент — обоснован.</p>
+      </div>
+      <div class="philosophy-card reveal delay-1">
+        <div class="num">/ 02</div>
+        <h3>Безопасность</h3>
+        <p>Без агрессивных ПАВ, парабенов и отдушек, раздражающих кожу. Гипоаллергенные тесты — обязательный этап.</p>
+      </div>
+      <div class="philosophy-card reveal delay-2">
+        <div class="num">/ 03</div>
+        <h3>Эстетика</h3>
+        <p>Продукты, которые не хочется прятать в шкаф. Современный дизайн, который вписывается в интерьер.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ПРОДУКТЫ ========== -->
+<section id="products">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">02 — Продукты</div>
+        <h2 class="section-title reveal delay-1">
+          Линейки <span class="italic">для каждого</span><br>случая.
+        </h2>
+      </div>
+      <p class="section-desc reveal delay-2">
+        Четыре направления, которые закрывают полный цикл ухода: от ежедневной гигиены до профессиональной подготовки к выставкам.
+      </p>
+    </div>
+
+    <div class="products-grid">
+      <div class="product-card reveal">
+        <img src="images/product-cleansing.jpg" 
+            alt="Средство для очищения Spets" 
+            class="product-photo">
+        <div class="product-info">
+          <div>
+            <h3>Очищение</h3>
+            <div class="count">12 продуктов</div>
+          </div>
+          <div class="arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+     
+      <div class="product-card reveal delay-1">
+        <img src="images/product-coat.jpg" 
+            alt="Средство для ухода за шерстью Spets" 
+            class="product-photo">
+        <div class="product-info">
+          <div>
+            <h3>Уход за шерстью</h3>
+           <div class="count">14 продуктов</div>
+          </div>
+          <div class="arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal delay-2">
+        <img src="images/product-hygiene.jpg" 
+            alt="Средство для гигиены Spets" 
+            class="product-photo">
+        <div class="product-info">
+          <div>
+            <h3>Гигиена</h3>
+            <div class="count">10 продуктов</div>
+          </div>
+          <div class="arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card reveal delay-3">
+        <img src="images/product-accessories.jpg" 
+            alt="Средство для гигиены Spets" 
+            class="product-photo">
+        <div class="product-info">
+          <div>
+            <h3>Аксессуары</h3>
+            <div class="count">10 продуктов</div>
+          </div>
+          <div class="arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M13 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ВИЗУАЛЬНАЯ СИСТЕМА ========== -->
+<section class="system" id="system">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">03 — Визуальная система</div>
+        <h2 class="section-title reveal delay-1">
+          Язык <span class="italic">бренда</span>,<br>который узнают.
+        </h2>
+      </div>
+      <p class="section-desc reveal delay-2">
+        Обновлённая визуальная система Spets масштабируется на все каналы коммуникации: от упаковки до digital. Единый голос, единая эстетика — везде.
+      </p>
+    </div>
+
+    <div class="system-grid">
+      <div class="system-block reveal">
+        <h3>Палитра</h3>
+        <div class="palette">
+          <div class="swatch" style="background:#1F2A24;">
+            <span class="name" style="color:#F2EDE4;">Ink</span>
+            <span class="hex" style="color:#F2EDE4;">#1F2A24</span>
+          </div>
+          <div class="swatch" style="background:#C85A2A;">
+            <span class="name" style="color:#F2EDE4;">Terra</span>
+            <span class="hex" style="color:#F2EDE4;">#C85A2A</span>
+          </div>
+          <div class="swatch" style="background:#8B9A7E;">
+            <span class="name" style="color:#F2EDE4;">Sage</span>
+            <span class="hex" style="color:#F2EDE4;">#8B9A7E</span>
+          </div>
+          <div class="swatch" style="background:#F2EDE4; border: 1px solid rgba(31,42,36,0.1);">
+            <span class="name">Cream</span>
+            <span class="hex">#F2EDE4</span>
+          </div>
+          <div class="swatch" style="background:#E8895E;">
+            <span class="name" style="color:#F2EDE4;">Clay</span>
+            <span class="hex" style="color:#F2EDE4;">#E8895E</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="system-block reveal delay-1">
+        <h3>Типографика</h3>
+        <div class="type-demo">
+          <div class="sample">Unbounded</div>
+          <div class="sample body">Manrope — основной шрифт для набора. Читаемый, современный, с открытой геометрией. Работает в интерфейсах, упаковке и печатных материалах.</div>
+          <div class="meta">
+            <span>Unbounded · 500 / 700 / 800</span>
+            <span>Manrope · 300–700</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="system-block wide reveal delay-2">
+        <h3>Формы и паттерны</h3>
+        <div class="shapes">
+          <div class="shape"></div>
+          <div class="shape"></div>
+          <div class="shape"></div>
+          <div class="shape"></div>
+          <div class="shape"></div>
+          <div class="shape"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ПРИНЦИПЫ ========== -->
+<section id="principles">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow reveal">04 — Принципы</div>
+        <h2 class="section-title reveal delay-1">
+          Четыре <span class="italic">опоры</span><br>нашего бренда.
+        </h2>
+      </div>
+    </div>
+
+    <div class="principles-list">
+      <div class="principle reveal">
+        <div class="num">01</div>
+        <div class="principle-title">Прозрачность</div>
+        <div class="principle-desc">Полный состав на упаковке. Объясняем, зачем каждый ингредиент — без маркетинговых уловок.</div>
+        <div class="principle-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 6v6l4 2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="principle reveal delay-1">
+        <div class="num">02</div>
+        <div class="principle-title">Научный подход</div>
+        <div class="principle-desc">Собственная R&D-лаборатория. Тестирование на эффективность и безопасность до запуска продукта.</div>
+        <div class="principle-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 2v6l-5 9a2 2 0 002 3h12a2 2 0 002-3l-5-9V2"/>
+            <path d="M8 2h8"/>
+          </svg>
+        </div>
+      </div>
+      <div class="principle reveal delay-2">
+        <div class="num">03</div>
+        <div class="principle-title">Экологичность</div>
+        <div class="principle-desc">Перерабатываемая упаковка, биоразлагаемые формулы, снижение углеродного следа на каждом этапе.</div>
+        <div class="principle-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a10 10 0 00-10 10c0 5 4 10 10 10s10-5 10-10A10 10 0 0012 2z"/>
+            <path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/>
+          </svg>
+        </div>
+      </div>
+      <div class="principle reveal delay-3">
+        <div class="num">04</div>
+        <div class="principle-title">Сообщество</div>
+        <div class="principle-desc">Поддерживаем приюты, проводим образовательные программы, слушаем хозяев и ветеринаров.</div>
+        <div class="principle-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+            <circle cx="9" cy="7" r="4"/>
+            <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div>
+        <div class="eyebrow" style="color: rgba(250,246,238,0.6);">Присоединяйтесь</div>
+        <h2 style="margin-top: 20px;">
+          Будьте <span class="italic">первыми,</span><br>кто узнает о новинках.
+        </h2>
+        <p style="margin-top: 20px; color: rgba(250,246,238,0.7); max-width: 420px;">
+          Подпишитесь на рассылку Spets — получайте новости о продуктах, советы по уходу и закрытые предложения.
+        </p>
+      </div>
+      <form class="cta-form" id="ctaForm">
+        <input type="email" placeholder="Ваш e-mail" required>
+        <button type="submit">Подписаться</button>
+        <div class="cta-note">Нажимая кнопку, вы соглашаетесь с политикой обработки данных</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ФУТЕР ========== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col footer-about">
+        <a href="#" class="logo">
+          <span class="logo-mark"><span>S</span></span>
+          Spets
+        </a>
+        <p>Современный российский бренд средств для ухода за домашними животными. Экспертиза, безопасность, эстетика.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Бренд</h4>
+        <ul>
+          <li><a href="#philosophy">Философия</a></li>
+          <li><a href="#principles">Принципы</a></li>
+          <li><a href="#system">Визуальная система</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Продукты</h4>
+        <ul>
+          <li><a href="#products">Очищение</a></li>
+          <li><a href="#products">Уход за шерстью</a></li>
+          <li><a href="#products">Гигиена</a></li>
+          <li><a href="#products">Аксессуары</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="mailto:hello@spets.ru">hello@spets.ru</a></li>
+          <li><a href="tel:+78001234567">+7 800 123-45-67</a></li>
+          <li><a href="#">Москва, Россия</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2026 Spets. Все права защищены.</div>
+      <div class="footer-socials">
+        <a href="#" aria-label="Telegram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.53 8.16l-1.8 8.49c-.13.6-.49.75-.99.46l-2.75-2.03-1.33 1.27c-.15.15-.27.27-.55.27l.2-2.8 5.07-4.58c.22-.2-.05-.3-.34-.12l-6.26 3.94-2.7-.84c-.58-.18-.6-.58.12-.86l10.55-4.07c.49-.18.92.12.76.87z"/></svg>
+        </a>
+        <a href="#" aria-label="VK">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.785 16.241s.288-.032.436-.194c.136-.148.132-.427.132-.427s-.02-1.304.576-1.496c.588-.19 1.341 1.26 2.14 1.818.605.422 1.064.33 1.064.33l2.137-.03s1.117-.071.587-.964c-.043-.073-.308-.661-1.588-1.87-1.34-1.264-1.16-1.059.453-3.246.983-1.332 1.376-2.145 1.253-2.493-.117-.332-.84-.244-.84-.244l-2.406.016s-.178-.025-.31.056c-.13.079-.212.263-.212.263s-.382 1.03-.89 1.907c-1.07 1.85-1.499 1.948-1.674 1.832-.407-.267-.305-1.075-.305-1.648 0-1.793.267-2.54-.521-2.733-.262-.065-.454-.107-1.123-.114-.858-.009-1.585.003-1.996.208-.274.136-.485.44-.356.457.159.022.519.099.71.363.246.341.237 1.107.237 1.107s.142 2.11-.33 2.371c-.325.18-.77-.187-1.725-1.865-.489-.859-.859-1.81-.859-1.81s-.07-.176-.198-.27c-.154-.114-.37-.15-.37-.15l-2.286.015s-.343.01-.469.162c-.112.135-.009.414-.009.414s1.79 4.258 3.817 6.403c1.858 1.967 3.968 1.838 3.968 1.838h.955z"/></svg>
+        </a>
+        <a href="#" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Навигация — эффект при скролле
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 20) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Мобильное меню
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => mobileMenu.classList.remove('open'));
+  });
+
+  // Появление элементов при скролле
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Форма подписки
+  const form = document.getElementById('ctaForm');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('button');
+    const originalText = btn.textContent;
+    btn.textContent = 'Спасибо! ✓';
+    btn.style.background = '#8B9A7E';
+    form.querySelector('input').value = '';
+    setTimeout(() => {
+      btn.textContent = originalText;
+      btn.style.background = '';
+    }, 2500);
+  });
+
+  // Копирование HEX при клике на swatch
+  document.querySelectorAll('.swatch').forEach(swatch => {
+    swatch.addEventListener('click', () => {
+      const hex = swatch.querySelector('.hex').textContent;
+      navigator.clipboard?.writeText(hex);
+      const original = swatch.querySelector('.hex').textContent;
+      swatch.querySelector('.hex').textContent = 'скопировано';
+      setTimeout(() => { swatch.querySelector('.hex').textContent = original; }, 1200);
+    });
+  });
+</script>
+
+</body>
+</html>
